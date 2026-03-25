@@ -12,13 +12,13 @@ body {
     align-items: center;
 }
 
-.hero, .buttons, .results {
+.hero, #buttons, .results {
     width: 1000px;
     margin: 0 auto;
     padding: 0 24px;
 }
 
-.buttons {
+#buttons {
     display: flex;
     flex-direction: row;
     gap: 24px;
