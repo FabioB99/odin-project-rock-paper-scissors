@@ -39,3 +39,7 @@ button {
 h2 {
     margin: 0;
 }
+
+.win-msg {
+    font-weight: bold;
+}

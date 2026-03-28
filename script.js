@@ -33,11 +33,14 @@ function createLossMessage(humanChoice, computerChoice) {
     }
 }
 
-function displayTextOnScreen(text) {
+function displayTextOnScreen(text, isScoreMessage) {
     const results = document.querySelector(".results");
     const para = document.createElement("p");
     para.textContent = text;
+   
+    if (isScoreMessage == true) {para.classList.add("win-msg")};
     results.appendChild(para);
+
 }
 
 function capitalizeFirstLetter(word) {
@@ -55,20 +58,19 @@ function playGame() {
 
 
     function playRound(humanChoice, computerChoice) {
-        displayTextOnScreen(`You chose ${capitalizeFirstLetter(humanChoice)}.`);
-        displayTextOnScreen(`The computer chose ${capitalizeFirstLetter(computerChoice)}.`);
+        displayTextOnScreen(`You chose ${capitalizeFirstLetter(humanChoice)} and the computer chose ${capitalizeFirstLetter(computerChoice)}.`, false);
 
         if (humanChoice === computerChoice) {
-            displayTextOnScreen(`No one wins! Both chose ${capitalizeFirstLetter(humanChoice)}!`)
+            displayTextOnScreen(`No one wins! Both chose ${capitalizeFirstLetter(humanChoice)}!`, true)
 
         } else if (
             humanChoice === "rock" && computerChoice === "scissors" ||
             humanChoice === "paper" && computerChoice === "rock" ||
             humanChoice === "scissors" && computerChoice === "paper") {
-            displayTextOnScreen(createWinMessage(humanChoice, computerChoice));
+            displayTextOnScreen(createWinMessage(humanChoice, computerChoice), true);
             humanScore++;
         } else {
-            displayTextOnScreen(createLossMessage(humanChoice, computerChoice));
+            displayTextOnScreen(createLossMessage(humanChoice, computerChoice), true);
             computerScore++;
         }
     }
