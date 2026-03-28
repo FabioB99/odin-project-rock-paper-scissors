@@ -11,6 +11,10 @@ function getComputerChoice() {
     }
 }
 
+function capitalizeFirstLetter(word) {
+    return word.charAt(0).toUpperCase() + word.slice(1)
+}
+
 function createWinMessage(humanChoice, computerChoice) {
     let humanChoiceCapitalized = humanChoice.charAt(0).toUpperCase() + humanChoice.slice(1);
     let computerChoiceCapitalized = computerChoice.charAt(0).toUpperCase() + computerChoice.slice(1);
@@ -43,9 +47,17 @@ function displayTextOnScreen(text, isScoreMessage) {
 
 }
 
-function capitalizeFirstLetter(word) {
-    return word.charAt(0).toUpperCase() + word.slice(1)
+function updatePlayerScore(score) {
+    const humanScore = document.querySelector(".human-score")
+    humanScore.textContent= `0${score}`;
 }
+
+function updateComputerScore(score) {
+    const computerScore = document.querySelector(".computer-score")
+    computerScore.textContent= `0${score}`;
+}
+
+
 
 
 function playGame() {
@@ -67,11 +79,15 @@ function playGame() {
             humanChoice === "rock" && computerChoice === "scissors" ||
             humanChoice === "paper" && computerChoice === "rock" ||
             humanChoice === "scissors" && computerChoice === "paper") {
-            displayTextOnScreen(createWinMessage(humanChoice, computerChoice), true);
+            displayTextOnScreen(createWinMessage(humanChoice, computerChoice), true)
+            
             humanScore++;
+            updatePlayerScore(humanScore);
+            
         } else {
             displayTextOnScreen(createLossMessage(humanChoice, computerChoice), true);
             computerScore++;
+            updateComputerScore(computerScore);
         }
     }
 
