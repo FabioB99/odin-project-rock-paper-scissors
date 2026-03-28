@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,26 +8,40 @@
     <link rel="stylesheet" href="./styles.css">
     <title>Document</title>
 </head>
+
 <body>
 
-    <header class="header">
-        <div class="hero">
-            <h1>Rock Paper Scissors</h1>
-        </div>
-    </header>
+    <div class="game-area">
+        <header class="header">
+            <div class="hero">
+                <h1>Rock Paper Scissors</h1>
+            </div>
+        </header>
 
-    <main class="content">
-        <div class="buttons">
-            <button id="rock">Rock</button>
-            <button id="paper">Paper</button>
-            <button id="scissors">Scissors</button>
-        </div>
-        <div class="results">
-            <h2>Results</h2>
-            <div>Scoreboard</div>
+        <main class="content">
+            <div class="buttons">
+                <button id="rock">Rock</button>
+                <button id="paper">Paper</button>
+                <button id="scissors">Scissors</button>
+            </div>
+            <div class="results">
+                <h2>Results</h2>
+                <div class="scoreboard">
+                    <div class="player-names">
+                        <div class="human">Player</div>
+                        <div class="computer">Computer</div>
+                    </div>
+                    <div class="scores">
+                        <div class="human-score">00</div>
+                        <div class="computer-score">00</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
 
-        </div>
-    </main>
+
 
 </body>
+
 </html>
