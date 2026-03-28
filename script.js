@@ -1,4 +1,5 @@
 function getComputerChoice() {
+    const getRandomInt = (max) => Math.floor(Math.random() * max);
     let number = getRandomInt(3);
 
     if (number === 0) {
@@ -10,31 +11,37 @@ function getComputerChoice() {
     }
 }
 
-function getRandomInt(max) {
-    return Math.floor(Math.random() * max);
-}
-
-
-function displayWinMessage(humanChoice, computerChoice) {
+function createWinMessage(humanChoice, computerChoice) {
     let humanChoiceCapitalized = humanChoice.charAt(0).toUpperCase() + humanChoice.slice(1);
     let computerChoiceCapitalized = computerChoice.charAt(0).toUpperCase() + computerChoice.slice(1);
 
     if (humanChoice === "rock" || humanChoice === "paper") {
-        console.log(`You win! ${humanChoiceCapitalized} beats ${computerChoiceCapitalized}!`);
+        return `You win! ${humanChoiceCapitalized} beats ${computerChoiceCapitalized}!`;
     } else {
-        console.log(`You win! ${humanChoiceCapitalized} beat ${computerChoiceCapitalized}!`);
+        return `You win! ${humanChoiceCapitalized} beat ${computerChoiceCapitalized}!`;
     }
 }
 
-function displayLossMessage(humanChoice, computerChoice) {
+function createLossMessage(humanChoice, computerChoice) {
     let humanChoiceCapitalized = humanChoice.charAt(0).toUpperCase() + humanChoice.slice(1);
     let computerChoiceCapitalized = computerChoice.charAt(0).toUpperCase() + computerChoice.slice(1);
 
     if (computerChoice === "scissors") {
-        console.log(`You lose! ${computerChoiceCapitalized} beat ${humanChoiceCapitalized}!`);
+        return `You lose! ${computerChoiceCapitalized} beat ${humanChoiceCapitalized}!`;
     } else {
-        console.log(`You lose! ${computerChoiceCapitalized} beats ${humanChoiceCapitalized}!`);
+        return `You lose! ${computerChoiceCapitalized} beats ${humanChoiceCapitalized}!`;
     }
+}
+
+function displayTextOnScreen(text) {
+    const results = document.querySelector(".results");
+    const para = document.createElement("p");
+    para.textContent = text;
+    results.appendChild(para);
+}
+
+function capitalizeFirstLetter(word) {
+    return word.charAt(0).toUpperCase() + word.slice(1)
 }
 
 
@@ -48,24 +55,25 @@ function playGame() {
 
 
     function playRound(humanChoice, computerChoice) {
-        console.log(`The computer chose ${computerChoice}`);
+        displayTextOnScreen(`You chose ${capitalizeFirstLetter(humanChoice)}.`);
+        displayTextOnScreen(`The computer chose ${capitalizeFirstLetter(computerChoice)}.`);
 
         if (humanChoice === computerChoice) {
-            console.log(`No one wins! Both chose ${humanChoice.charAt(0).toUpperCase() + humanChoice.slice(1)}!`);
+            displayTextOnScreen(`No one wins! Both chose ${capitalizeFirstLetter(humanChoice)}!`)
 
         } else if (
             humanChoice === "rock" && computerChoice === "scissors" ||
             humanChoice === "paper" && computerChoice === "rock" ||
             humanChoice === "scissors" && computerChoice === "paper") {
-            displayWinMessage(humanChoice, computerChoice);
+            displayTextOnScreen(createWinMessage(humanChoice, computerChoice));
             humanScore++;
         } else {
-            displayLossMessage(humanChoice, computerChoice);
+            displayTextOnScreen(createLossMessage(humanChoice, computerChoice));
             computerScore++;
         }
     }
 
-    const buttons = document.querySelector("#buttons");
+    const buttons = document.querySelector(".buttons");
 
     buttons.addEventListener("click", (event) => {
         let target = event.target;
@@ -73,15 +81,12 @@ function playGame() {
 
         switch (target.id) {
             case "rock":
-                console.log("rock");
                 playRound("rock", computerChoice);
                 break;
             case "paper":
-                console.log("paper");
                 playRound("paper", computerChoice);
                 break;
             case "scissors":
-                console.log("scissors");
                 playRound("scissors", computerChoice);
                 break;
         }
