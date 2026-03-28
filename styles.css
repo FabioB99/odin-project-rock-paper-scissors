@@ -20,6 +20,10 @@ body {
     padding: 0 24px;
 }
 
+header {
+    margin-top: 32px;
+}
+
 .buttons {
     display: flex;
     flex-direction: row;

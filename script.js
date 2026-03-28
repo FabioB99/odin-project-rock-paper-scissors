@@ -37,22 +37,31 @@ function createLossMessage(humanChoice, computerChoice) {
     }
 }
 
+function clearTextOnScreen() {
+    const msg = document.querySelector(".score-msg");
+    while (msg.firstChild) {
+        msg.removeChild(msg.firstChild);
+    }
+}
+
 function displayTextOnScreen(text, isScoreMessage) {
-    const results = document.querySelector(".results");
+    const msg = document.querySelector(".score-msg");
     const para = document.createElement("p");
     para.textContent = text;
 
     if (isScoreMessage == true) { para.classList.add("win-msg") };
-    results.appendChild(para);
+    msg.appendChild(para);
 
 }
 
 function displayGameOverMsg(text) {
-    const results = document.querySelector(".results");
+    clearTextOnScreen();
+    const msg = document.querySelector(".score-msg");
+
     const para = document.createElement("p");
     para.textContent = text;
     para.classList.add("game-over-msg");
-    results.appendChild(para);
+    msg.appendChild(para);
 }
 
 function updatePlayerScore(score) {
@@ -70,17 +79,15 @@ function playGame() {
 
     let humanScore = 0;
     let computerScore = 0;
-    let humanSelection = "";
-    let computerSelection = "";
-    const numberOfRounds = 5;
+    let roundCount = 1;
 
 
     function playRound(humanChoice, computerChoice) {
-        displayTextOnScreen(`You chose ${capitalizeFirstLetter(humanChoice)} and the computer chose ${capitalizeFirstLetter(computerChoice)}.`, false);
+        displayTextOnScreen(`Round ${roundCount}: You chose ${capitalizeFirstLetter(humanChoice)} and the computer chose ${capitalizeFirstLetter(computerChoice)}.`, false);
 
         if (humanChoice === computerChoice) {
             displayTextOnScreen(`No one wins! Both chose ${capitalizeFirstLetter(humanChoice)}!`, true)
-
+            roundCount++;
         } else if (
             humanChoice === "rock" && computerChoice === "scissors" ||
             humanChoice === "paper" && computerChoice === "rock" ||
@@ -89,11 +96,12 @@ function playGame() {
 
             humanScore++;
             updatePlayerScore(humanScore);
-
+            roundCount++;
         } else {
             displayTextOnScreen(createLossMessage(humanChoice, computerChoice), true);
             computerScore++;
             updateComputerScore(computerScore);
+            roundCount++;
         }
 
         if (humanScore == 5 || computerScore == 5) {
