@@ -41,23 +41,29 @@ function displayTextOnScreen(text, isScoreMessage) {
     const results = document.querySelector(".results");
     const para = document.createElement("p");
     para.textContent = text;
-   
-    if (isScoreMessage == true) {para.classList.add("win-msg")};
+
+    if (isScoreMessage == true) { para.classList.add("win-msg") };
     results.appendChild(para);
 
 }
 
+function displayGameOverMsg(text) {
+    const results = document.querySelector(".results");
+    const para = document.createElement("p");
+    para.textContent = text;
+    para.classList.add("game-over-msg");
+    results.appendChild(para);
+}
+
 function updatePlayerScore(score) {
     const humanScore = document.querySelector(".human-score")
-    humanScore.textContent= `0${score}`;
+    humanScore.textContent = `0${score}`;
 }
 
 function updateComputerScore(score) {
     const computerScore = document.querySelector(".computer-score")
-    computerScore.textContent= `0${score}`;
+    computerScore.textContent = `0${score}`;
 }
-
-
 
 
 function playGame() {
@@ -80,14 +86,23 @@ function playGame() {
             humanChoice === "paper" && computerChoice === "rock" ||
             humanChoice === "scissors" && computerChoice === "paper") {
             displayTextOnScreen(createWinMessage(humanChoice, computerChoice), true)
-            
+
             humanScore++;
             updatePlayerScore(humanScore);
-            
+
         } else {
             displayTextOnScreen(createLossMessage(humanChoice, computerChoice), true);
             computerScore++;
             updateComputerScore(computerScore);
+        }
+
+        if (humanScore == 5 || computerScore == 5) {
+            if (humanScore > computerScore) {
+                displayGameOverMsg("Game Over! Congratulations, you won!");
+            } else {
+                displayGameOverMsg("Game Over! You lost!");
+            }
+            
         }
     }
 

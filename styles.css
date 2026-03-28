@@ -49,6 +49,11 @@ h2 {
     font-weight: bold;
 }
 
+.game-over-msg {
+    font-weight: bold;
+    color: #AD0040;
+}
+
 .scoreboard {
     margin-top: 24px;
     margin-bottom: 32px;
